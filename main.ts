@@ -15,19 +15,30 @@
 // week one plus a 48h rest, and added patch test, flammability,
 // ventilation and storage (733 chars).
 //
-// Revision 2 (final): used the remaining space for workability — a 0.01g
+// Revision 2: used the remaining space for workability — a 0.01g
 // scale, why each share is sized as it is (ambroxan largest for the dry
 // woody-musky trail, pepper/anise kept low so they season rather than
 // dominate), warm-not-boiling water for dissolving, blotter test before
 // skin, coffee-filter only if hazy, FCF bergamot's lower phototoxicity
 // risk, and eyes/broken-skin cautions — then trimmed wording to fit the
 // 1000-character gate at 985 characters.
+//
+// Revision 3: added next-batch tuning (halve pepper if it bites, add
+// bergamot if flat) and date/strength labelling, funded by trimming
+// filler (995 chars). Critique: the tuning changed the 2.00g total and
+// was ambiguous about which batch to adjust, and the patch test never
+// said to stop on irritation.
+//
+// Revision 4 (final): tuning is now explicit next-batch 0.05g swaps
+// (pepper→lavender, lavender→bergamot) preserving the 2.00g total,
+// added stop-if-irritation, and trimmed flammability/mixing wording to
+// land at 988 characters.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const entry: string =
-  "Inspired-by Sauvage, ~11ml at ~18% (original formula, not Dior's). On a 0.01g scale weigh 2.00g concentrate: TOP bergamot FCF oil 0.55g (bright citrus opening); HEART lavender oil 0.35g, Sichuan pepper oil 0.10g (tingling spice), star anise oil 0.05g (trace sweetness); BASE ambroxan 0.75g (largest share: dry woody-musky trail), vanilla absolute 0.20g to soften it. Put ambroxan and vanilla in a clean glass bottle, add 3g perfumer's alcohol (96% ethanol), swirl in warm (not boiling) water until dissolved. Add lavender, pepper, anise, then bergamot last; top up with 6g more alcohol (9g total). Cap, macerate 14 days cool and dark, shaking daily in week one, then rest 48h; coffee-filter only if hazy. Test on a blotter first. Safety: patch-test inside the elbow, wait 24h; avoid eyes/broken skin (FCF bergamot lowers phototoxicity risk). Ethanol is flammable—no flames, sparks or direct heat. Mix ventilated, with gloves; store labelled, upright, cool and dark, away from children.";
+  "Inspired-by Sauvage, ~11ml, ~18% (original, not Dior's). On a 0.01g scale, 2.00g concentrate: TOP bergamot FCF oil 0.55g; HEART lavender oil 0.35g, Sichuan pepper oil 0.10g (tingle), star anise oil 0.05g (sweet); BASE ambroxan 0.75g (main dry woody-musky trail), vanilla absolute 0.20g to soften. In a glass bottle, add ambroxan, vanilla and 3g perfumer's alcohol (96% ethanol); swirl in warm—not boiling—water until dissolved. Add lavender, pepper, anise, bergamot last; top up 6g alcohol (9g total). Cap; macerate 14 days cool/dark, shake daily week one, rest 48h; coffee-filter only if hazy. Blotter-test first; next batch, if pepper bites swap 0.05g of it for lavender, if flat swap 0.05g lavender for bergamot (keeps 2.00g). Safety: patch-test inside elbow, wait 24h, stop if irritation occurs; avoid eyes/broken skin (FCF bergamot lowers phototoxicity risk). Flammable: no flames/sparks/heat. Mix ventilated, gloved; label date/strength, store upright cool/dark, away from children.";
 
 const length = [...entry].length;
 if (length < 1 || length > 1000 || entry.trim().length === 0) {
